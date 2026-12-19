@@ -1,0 +1,7 @@
+<!-- 加进 App 的 Info.plist。代码里用到的 UUID 和名字没写在这里，弹选择框时 App 会崩溃。 -->
+<key>NSAccessorySetupKitSupports</key>
+<array><string>Bluetooth</string></array>
+<key>NSAccessorySetupBluetoothServices</key>
+<array><string>7A100011-6B36-4D47-A531-6CF3E591A100</string><string>7A100012-6B36-4D47-A531-6CF3E591A100</string><string>7A100001-6B36-4D47-A531-6CF3E591A100</string></array>
+<key>NSAccessorySetupBluetoothNames</key>
+<array><string>JIANG-H</string><string>JIANG-N</string></array>

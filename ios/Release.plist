@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>讲奖</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>JiangServer</key>
+	<string>$(JIANG_SERVER)</string>
+	<key>NSAccessorySetupKitSupports</key>
+	<array><string>Bluetooth</string></array>
+	<key>NSAccessorySetupBluetoothServices</key>
+	<array><string>7A100011-6B36-4D47-A531-6CF3E591A100</string><string>7A100012-6B36-4D47-A531-6CF3E591A100</string><string>7A100001-6B36-4D47-A531-6CF3E591A100</string></array>
+	<key>NSAccessorySetupBluetoothNames</key>
+	<array><string>JIANG-H</string><string>JIANG-N</string></array>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>把你说的话变成文字。选「手机识别」时，声音不会离开这台手机。</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>用来把你说的话变成文字</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>JiangHand-Regular.ttf</string>
+	</array>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>
