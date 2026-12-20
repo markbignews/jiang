@@ -2,7 +2,7 @@
 
 | 部分 | 许可证 |
 | --- | --- |
-| `ios/` `server/` `web/` `docs/` `assets/`，以及 `hardware/case` `hardware/stand` 的外壳和支架 | MIT，见 [LICENSE](LICENSE) |
+| `ios/` `android/` `server/` `web/` `docs/` `assets/`，以及 `hardware/case` `hardware/stand` 的外壳和支架 | MIT，见 [LICENSE](LICENSE) |
 | `hardware/firmware/` 的源码和 `hardware/flash/` 里编译好的固件 | **GPL-3.0**，见 [hardware/firmware/LICENSE](hardware/firmware/LICENSE) |
 | 手写字体 `JiangHand-Regular.ttf` | SIL OFL 1.1，许可证和字体放在一起 |
 

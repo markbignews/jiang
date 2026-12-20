@@ -132,15 +132,27 @@ struct RecordPage: View {
 struct Mic: View {
   @Environment(Diary.self) var m
   @Environment(\.accessibilityVoiceOverEnabled) var voiceOver
-  @State private var down = false
+  /// 手指在不在上面。被系统打断（弹窗、来电）时会自己复位，不会漏掉下一次按
+  @GestureState private var touching = false
+  @State private var began = false
+  @State private var held = false
+  @State private var heldSince = Date.distantPast
+  @State private var lift: Task<Void, Never>?
   let target: VoiceTarget, side: Double
   var body: some View {
     let active = m.voice == target
     let enabled = target == .note ? m.canRecord : !m.busy
+    let pressed = held || active
+    let travel = side > 60 ? 8.0 : 4.0
     ZStack {
+      // 按钮有厚度：平时露出底边，按下去整块压到底、变色
+      Border(style: .round, seed: 6, on: true).offset(y: travel)
       Sketch(node: library.art.mic, controls: true)
         .frame(width: side * 0.595, height: side * 0.774).frame(width: side, height: side)
-        .ink(.round, 5, on: active && target == .gift)
+        .ink(.round, 5, on: pressed)
+        .offset(y: pressed ? travel : 0)
+        // 按下不做过渡，立刻到底；松手才弹一下
+        .animation(pressed || m.still ? nil : .spring(duration: 0.22, bounce: 0.35), value: pressed)
       if active && target == .note && m.hearing {
         TimelineView(.animation(minimumInterval: 0.15, paused: m.still)) { t in
           Waves(
@@ -149,28 +161,46 @@ struct Mic: View {
         }.frame(width: side, height: side).allowsHitTesting(false)
       }
     }
-    .contentShape(Circle()).offset(y: active ? 2 : 0).opacity(enabled ? 1 : 0.35)
+    .frame(width: side, height: side)
+    .contentShape(Circle()).opacity(enabled || held ? 1 : 0.35)
     .highPriorityGesture(
-      DragGesture(minimumDistance: 0).onChanged { _ in
-        if !down && enabled && !voiceOver {
-          down = true
-          m.press(target)
-        } else if !down && target == .note && m.full && !voiceOver {
-          down = true
-          m.pressWhenFull()
-        }
-      }.onEnded { _ in
-        if down {
-          down = false
-          if m.voice == target { m.release() }
-        }
-      }
+      DragGesture(minimumDistance: 0).updating($touching) { _, state, _ in state = true }
     )
+    .onChange(of: touching) { if touching { touch(enabled) } else { letGo() } }
+    .onChange(of: active) { if !active { rise() } }
     .onAppear { m.warmUp() }
     .accessibilityElement(children: .ignore).accessibilityAddTraits(.isButton)
     .accessibilityLabel(target == .note ? (m.full ? m.prompt : "按住说话") : "颁奖词录音")
     .accessibilityIdentifier(target == .note ? "mic" : "giftMic")
     .accessibilityAction { if active { m.release() } else if enabled { m.press(target) } else if target == .note { m.pressWhenFull() } }
+  }
+  private func touch(_ enabled: Bool) {
+    guard !voiceOver, enabled || (target == .note && m.full) else { return }
+    lift?.cancel()
+    held = true
+    heldSince = Date()
+    if enabled {
+      began = true
+      m.press(target)
+    } else {
+      m.pressWhenFull()
+    }
+  }
+  private func letGo() {
+    if began {
+      began = false
+      if m.voice == target { m.release() }
+    }
+    rise()
+  }
+  /// 点得再快，按下的样子也至少留 0.15 秒，看得清
+  private func rise() {
+    let rest = 0.15 - Date().timeIntervalSince(heldSince)
+    lift?.cancel()
+    lift = Task {
+      if rest > 0 { try? await Task.sleep(for: .seconds(rest)) }
+      if !Task.isCancelled { held = false }
+    }
   }
 }
 struct Waves: View {

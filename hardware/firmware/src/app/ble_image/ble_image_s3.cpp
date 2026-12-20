@@ -4,6 +4,7 @@
 #include "pair_page.h"
 #include "party.h"
 #include "flip.h"
+#include "backdrop.h"
 #include <Arduino.h>
 #include <Adafruit_NeoPixel.h>
 #include <NimBLEDevice.h>
@@ -203,8 +204,20 @@ bool parseMedia(const uint8_t *p, uint32_t size, bool anim, Frame *table, uint16
     }
     return offset == size;
 }
+#if !defined(JIANG_NANO)
+bool roomForMotion();
+bool paintArt(uint16_t *to, int index);
+#endif
 bool drawFrame(uint16_t index) {
     const Frame &frame = frames[index];
+#if !defined(JIANG_NANO)
+    // 先在内存里抠好底再上屏，看不到米白底闪一下
+    if (roomForMotion() && paintArt(canvas, index)) {
+        display.pushImage(0, 0, 240, 240, canvas);
+        ++rendered;
+        return true;
+    }
+#endif
     display.startWrite();
     JRESULT result = TJpgDec.drawJpg(0, 0, media + frame.offset, frame.size);
     display.endWrite();
@@ -228,6 +241,11 @@ bool paintArt(uint16_t *to, int index) {
     jpegTarget = to;
     JRESULT result = TJpgDec.drawJpg(0, 0, media + frames[index].offset, frames[index].size);
     jpegTarget = nullptr;
+#if !defined(JIANG_NANO)
+    // 存着的图可能是米白底（以前烧过小方块版），黑底也有压缩留下的杂点，一律抠干净
+    static uint16_t *queue = static_cast<uint16_t *>(heap_caps_malloc(240 * 240 * 2, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
+    if (queue && result == JDR_OK) clearBackdrop(to, queue);
+#endif
     return result == JDR_OK;
 }
 void redraw();

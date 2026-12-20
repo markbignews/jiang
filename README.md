@@ -65,7 +65,15 @@ cp .env.example .env   # 填 LLM_KEY
 cargo run --release    # http://localhost:8000
 ```
 
-顺便会带起一个早期的网页版，里面还叫旧名「奖奖」，留着做参考。
+**电脑版**（Windows 和 Mac，其实就是网页）
+
+后端跑起来以后，用 Chrome 或 Edge 打开 <http://localhost:8000>，点地址栏右边的安装图标，它就有自己的图标和窗口了。功能和 iPhone 版一样，奖牌也能用蓝牙连。语音和分析都走后端，Key 只填在 `server/.env`，网页里碰不到。Safari 和 Firefox 能说话，但连不了奖牌。
+
+放到网上给别人用，要有 https，不然浏览器不给麦克风。
+
+**安卓版**（Kotlin + Jetpack Compose，Android 12 起）
+
+用 Android Studio 打开 `android/`，怎么编译写在 [`android/README.md`](android/README.md)。代码写完了，还没编译过。
 
 **奖牌**（ESP32-S3R8，8 MB 闪存，240×240 的 ST7789 屏）
 
@@ -81,6 +89,8 @@ pio run
 实话实说：
 
 - App 的主流程在模拟器上跑通过。**最近加的一批功能（选猫、手机识别、演示、配多块奖牌等）代码写完了，还没编译测试。** 你拉下来编不过，是我们的问题，不是你的。
+- 电脑版（网页）在 Chromium 里跑通了全流程，用的是模拟的模型接口和模拟的奖牌，还没接过真奖牌。
+- 安卓版只写了代码，还没编译过。
 - 后端用模拟接口测过，还没接过真 Key。
 - 两款固件都能编译，最新的画面还没在真设备上看过。外壳还没真的打印过。
 - **还没有内容过滤、举报和屏蔽。** 陌生人能看到彼此说的话，所以别直接拿去上线。
@@ -99,8 +109,9 @@ pio run
 | 目录 | 里面是什么 |
 | --- | --- |
 | `ios/` | iPhone App，SwiftUI |
+| `web/` | 网页版，也是 Windows 和 Mac 版。图案库 `icons.json` 前后端共用 |
+| `android/` | 安卓 App，Kotlin + Jetpack Compose |
 | `server/` | 后端，Rust + SQLite |
-| `web/` | 早期网页版，图案库 `icons.json` 前后端共用 |
 | `hardware/firmware/` | 奖牌固件源码 |
 | `hardware/flash/` | 编译好的固件和一键烧录 |
 | `hardware/case/` `hardware/stand/` | 外壳和支架，可以打印 |

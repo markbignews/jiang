@@ -21,6 +21,7 @@ private let palette = [
   "@g": ("#7a6248", "#dcc7ae"), "@s": ("#5f5850", "#d2d5d9"), "@l": ("#8a7f70", "#a9aeb4"),
   "@r": ("#b3a894", "#70757a"), "@f": ("#fffdf7", "#4a4e52"), "@sel": ("#f0e2c8", "#686d72"),
   "@on": ("#8a5a35", "#ffffff"), "@dot": ("#8a5a35", "#f6c99b"), "@hd": ("#e9d5b4", "#8b9096"),
+  "@down": ("#ecc98f", "#8a5a35"),
   "@halo": ("#faf6ec", "#f1f3f4"), "@wk": ("#1e1b18", "#bdc1c6"), "@ink": ("#1e1b18", "#1e1b18"),
 ]
 extension View {
@@ -188,7 +189,7 @@ struct Border: View {
         ]
       }
       let draw = Drawing(scheme: scheme)
-      if !line { draw.draw(JiangCore.Scene(curve, on ? "@sel" : "@f"), ctx) }
+      if !line { draw.draw(JiangCore.Scene(curve, on ? (ring ? "@down" : "@sel") : "@f"), ctx) }
       let pen = Pen(
         ring || f == .btn ? 1.9 : f == .pill ? 1.7 : 1.4,
         seed + w.truncatingRemainder(dividingBy: 17), 0.7)
